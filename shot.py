@@ -1,0 +1,15 @@
+import pygame
+
+from circleshape import CircleShape
+from constants import LINE_WIDTH, SHOT_COLOR, SHOT_RADIUS
+
+class Shot(CircleShape):
+    def __init__(self, x: float, y: float, radius: int = SHOT_RADIUS, velocity: pygame.Vector2 | None = None):
+        super().__init__(x, y, radius, velocity)
+
+    def draw(self, screen):
+        pygame.draw.circle(screen, SHOT_COLOR, self.position, self.radius, LINE_WIDTH)
+
+    def update(self, dt):
+        self.position += (self.velocity * dt)
+

@@ -30,12 +30,13 @@ class AsteroidField(pygame.sprite.Sprite):
     ]
 
     def __init__(self):
+        if self.containers is None:
+            raise ValueError("")
         pygame.sprite.Sprite.__init__(self, *self.containers)  # pyright: ignore[reportAttributeAccessIssue]
         self.spawn_timer = 0.0
 
     def spawn(self, radius, position, velocity):
-        asteroid = Asteroid(position.x, position.y, radius)
-        asteroid.velocity = velocity
+        Asteroid(position.x, position.y, radius, velocity)
 
     def update(self, dt):
         self.spawn_timer += dt
